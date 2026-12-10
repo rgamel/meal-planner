@@ -1,5 +1,4 @@
 import { Button } from 'components/Button'
-import { Card } from 'components/Card'
 import { PageTitle } from 'components/PageTitle'
 import Fraction from 'fraction.js'
 import { useState } from 'react'
@@ -39,11 +38,9 @@ function Groceries() {
           <RouterLink to={`/plans/${selectedPlanId}`}>{plans[selectedPlanId].name}</RouterLink>
         </PageTitle>
       </div>
-      <Card>
-        <div>
-          <GroceryList groceries={getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)} />
-        </div>
-      </Card>
+      <div>
+        <GroceryList groceries={getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)} />
+      </div>
       <div className="my-2 flex flex-row justify-center">
         <Button onClick={clearAllShopped}>Clear All</Button>
       </div>
