@@ -35,7 +35,7 @@ export function AuthButton() {
   return (
     <div>
       <IconButton onClick={handleOpenUserMenu}>
-        {!user ? <Icon>account_circle</Icon> : <Avatar alt={displayName} src={photoUrl} />}
+        {!user ? <Icon>login</Icon> : <Avatar alt={displayName} src={photoUrl} />}
       </IconButton>
       <Menu
         id="menu-userauth"
