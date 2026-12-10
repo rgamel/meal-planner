@@ -26,7 +26,7 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
         <RouterLink to={`/plans/${id}`}>
           <h3 className="post-title">{label}</h3>
         </RouterLink>
-        <p className="mt-1 text-sm leading-5">{recipeNames}</p>
+        <div className="post-summary">{recipeNames}</div>
       </div>
 
       <button type="button" onClick={handleTogglePinned}>
