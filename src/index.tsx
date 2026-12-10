@@ -10,7 +10,6 @@ import Groceries from './features/groceries/Groceries'
 import Plan from './features/plans/Plan'
 import Plans from './features/plans/Plans'
 import Recipes from './features/recipes/Recipes'
-import './styles.css'
 
 const container = document.getElementById('root')
 const root = createRoot(container!)
