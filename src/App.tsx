@@ -1,15 +1,13 @@
-import { BottomAppBar } from 'components/BottomAppBar'
+import { useUserStore } from 'app/useUserStore'
+import { Home } from 'features/home/Home'
 import { Outlet } from 'react-router-dom'
 
 export default function App() {
+  const { user } = useUserStore()
   return (
-    <div className="mx-auto h-full w-full max-w-sm">
-      <div>
-        <div className="pt-6 pb-24">
-          <Outlet />
-        </div>
-        <BottomAppBar />
-      </div>
-    </div>
+    <main className="container">
+      <Home />
+      {user && <Outlet />}
+    </main>
   )
 }
