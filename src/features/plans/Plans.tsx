@@ -7,7 +7,6 @@ import { Plan } from 'types'
 import { PageTitle } from '../../components/PageTitle'
 import { CreatePlanDialog } from './CreatePlanDialog'
 import { PlanListItem } from './PlanListItem'
-import { planNameComparator } from './utils/planNameComparator'
 
 export default function Plans() {
   const [isPlanDialogOpen, setIsPlanDialogOpen] = useState(false)
