@@ -1,13 +1,11 @@
 import { Fieldset } from '@headlessui/react'
-import { TextField } from '@mui/material'
 import { Button, DeleteButton } from 'components/Button'
 import { Input } from 'components/Input'
 import { GroceryItems } from 'features/groceries/GroceryItems'
 import Fraction from 'fraction.js'
 import { isNil, noop } from 'lodash'
 import { useConfirm } from 'material-ui-confirm'
-import { ChangeEvent, Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { ChangeEvent, useEffect, useMemo, useState } from 'react'
 import { EntityOptionType, GroceryItem, Recipe } from 'types'
 
 import { useRecipes, useCategories } from '../../app/hooks'
@@ -22,12 +20,11 @@ type RecipeFormProps = {
 // TODO: use React-Final-Form for form management and validation plz k thnkx
 export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProps) {
   const { addRecipe, updateRecipe, deleteRecipe } = useRecipes()
-  const { categories, addCategory, deleteCategory } = useCategories()
+  const { categories, addCategory } = useCategories()
   const [groceries, setGroceries] = useState<GroceryItem[]>([])
   const [category, setCategory] = useState<EntityOptionType | null>(null)
   const [recipeName, setRecipeName] = useState('')
   const confirm = useConfirm()
-  const nav = useNavigate()
 
   useEffect(() => {
     // TODO: get rid of this useEffect, use the props as default values for state instead
