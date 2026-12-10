@@ -15,26 +15,28 @@ export default function Plans() {
 
   return (
     <div className="pb-24">
-      <PageTitle>Meal Plans</PageTitle>
-      <PlanGroup
-        planGroup={pinnedPlans}
-        emptyMessage="No pinned plans found."
-        groupTitle="Pinned"
-        togglePinned={togglePinned}
-      />
-      <PlanGroup
-        planGroup={unpinnedPlans}
-        emptyMessage="No unpinned plans found."
-        groupTitle="Unpinned"
-        togglePinned={togglePinned}
-      />
+      <section className="stack">
+        <PageTitle>Meal Plans</PageTitle>
+        <PlanGroup
+          planGroup={pinnedPlans}
+          emptyMessage="No pinned plans found."
+          groupTitle="Pinned"
+          togglePinned={togglePinned}
+        />
+        <PlanGroup
+          planGroup={unpinnedPlans}
+          emptyMessage="No unpinned plans found."
+          groupTitle="Unpinned"
+          togglePinned={togglePinned}
+        />
 
-      <AddFab
-        onClick={() => {
-          setIsPlanDialogOpen(true)
-        }}
-      />
-      {isPlanDialogOpen ? <CreatePlanDialog setIsPlanDialogOpen={setIsPlanDialogOpen} /> : null}
+        <AddFab
+          onClick={() => {
+            setIsPlanDialogOpen(true)
+          }}
+        />
+        {isPlanDialogOpen ? <CreatePlanDialog setIsPlanDialogOpen={setIsPlanDialogOpen} /> : null}
+      </section>
     </div>
   )
 }
