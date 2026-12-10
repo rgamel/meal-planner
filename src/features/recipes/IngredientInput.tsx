@@ -12,8 +12,8 @@ interface IngredientInputProps {
 }
 
 function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
-  const { ingredients, addIngredient, deleteIngredient } = useIngredients()
-  const { uoms, addUom, deleteUom } = useUoms()
+  const { ingredients, addIngredient } = useIngredients()
+  const { uoms, addUom } = useUoms()
   const [quantity, setQuantity] = useState('')
   const [selectedIngredient, setSelectedIngredient] = useState<EntityOptionType | null>(null)
   const [selectedUom, setSelectedUom] = useState<EntityOptionType | null>(null)
@@ -58,7 +58,6 @@ function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
       <Autocomplete
         suggestions={uomsMemo}
         addItem={addUom}
-        // deleteItem={deleteUom}
         selected={selectedUom}
         setSelected={setSelectedUom}
         label="UOM"
