@@ -26,13 +26,13 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
         <li key={id}>
           <div className="w-full">
             <h3 className="text-lg font-semibold">{label}</h3>
-            <p className="mt-1 text-sm leading-5 text-gray-500">{recipeNames}</p>
+            <p className="mt-1 text-sm leading-5">{recipeNames}</p>
           </div>
         </li>
       </RouterLink>
 
       <button type="button" onClick={handleTogglePinned}>
-        <div className="-mt-6 active:bg-gray-100">
+        <div className="-mt-6">
           <span className="material-symbols-outlined opacity-50">{icon}</span>
         </div>
       </button>

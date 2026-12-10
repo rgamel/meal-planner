@@ -19,7 +19,7 @@ export function PlanItem({ recipeWithQuantity, planId }: PlanItemProps): JSX.Ele
   )
 
   return (
-    <div className="">
+    <div>
       <div className="flex flex-row justify-between">
         <span>{titleCase(recipes[recipeWithQuantity.id]?.name) || recipeWithQuantity.id}</span>
         <span className="flex items-baseline justify-end bg-red-300">
@@ -28,7 +28,7 @@ export function PlanItem({ recipeWithQuantity, planId }: PlanItemProps): JSX.Ele
         </span>
       </div>
 
-      <p className="ml-3 pb-4 text-sm text-gray-400">{readablePlanIngredients.map((i) => i).join(', ')}</p>
+      <p className="ml-3 pb-4 text-sm">{readablePlanIngredients.map((i) => i).join(', ')}</p>
     </div>
   )
 }

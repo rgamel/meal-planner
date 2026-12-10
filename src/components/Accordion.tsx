@@ -17,11 +17,7 @@ export function Accordion({ heading, content }: AccordionProps) {
   const icon = open ? <ChevronUpIcon /> : <ChevronDownIcon />
   return (
     <div>
-      <button
-        type="button"
-        className="flew-row flex w-full items-center justify-between active:bg-slate-200"
-        onClick={toggleOpen}
-      >
+      <button type="button" className="flew-row flex w-full items-center justify-between" onClick={toggleOpen}>
         {heading}
         <span className="material-symbols-outlined">{icon}</span>
       </button>

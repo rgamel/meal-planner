@@ -8,9 +8,9 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 export function Button({ className, variant = 'text', ...rest }: Props) {
-  const textStyles = 'border-none bg-none text-blue-600 shadow-none' // text styles
-  const containedStyles = 'bg-blue-600 text-white shadow-sm hover:bg-blue-800 hover:shadow-md' // contained styles
-  const outlinedStyles = 'border-2 border-blue-600 bg-none text-blue-600 shadow-none' // outlined styles
+  const textStyles = 'border-none bg-none shadow-none' // text styles
+  const containedStyles = 'shadow-sm hover:bg-blue-800 hover:shadow-md' // contained styles
+  const outlinedStyles = 'border-2 bg-none shadow-none' // outlined styles
 
   return (
     <button

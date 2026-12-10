@@ -4,7 +4,7 @@ type Props = React.HTMLAttributes<HTMLHeadingElement>
 
 export function DialogTitle({ className, ...rest }: Props) {
   return (
-    <h2 className={clsx('text-xl font-medium text-gray-600', className)} {...rest}>
+    <h2 className={clsx('text-xl font-medium', className)} {...rest}>
       {rest.children}
     </h2>
   )
