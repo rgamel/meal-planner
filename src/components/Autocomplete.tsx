@@ -1,5 +1,5 @@
-import { Combobox, ComboboxInput, ComboboxOptions, Description, Field, Transition } from '@headlessui/react'
-import { Dispatch, Fragment, SetStateAction, useState } from 'react'
+import { Combobox, ComboboxInput, ComboboxOptions, Description, Field } from '@headlessui/react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import { Entity, EntityOptionType } from 'types'
 
 import { CheckmarkIcon } from './icons/Checkmark'
@@ -20,7 +20,6 @@ export default function ComboBox({
   suggestions,
   selected,
   setSelected,
-  addItem,
   description,
 }: Readonly<HeadlessComboboxProps>) {
   const [query, setQuery] = useState('')
