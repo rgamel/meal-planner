@@ -16,14 +16,12 @@ export default function Plans() {
     <div className="pb-24">
       <PageTitle>Meal Plans</PageTitle>
       {!isEmpty(pinnedPlans) && (
-        <div>
+        <div className="mb-4 border-b-1">
           {[...pinnedPlans].sort(planNameComparator).map((plan) => (
             <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
           ))}
         </div>
       )}
-
-      <hr />
 
       <div>
         {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
