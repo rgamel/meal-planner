@@ -16,20 +16,20 @@ export default function Plans() {
     <div className="pb-24">
       <PageTitle>Meal Plans</PageTitle>
       {!isEmpty(pinnedPlans) && (
-        <ul className="divided-y">
+        <div>
           {[...pinnedPlans].sort(planNameComparator).map((plan) => (
             <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
           ))}
-        </ul>
+        </div>
       )}
 
       <hr />
 
-      <ul className="divided-y">
+      <div>
         {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
           <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} />
         ))}
-      </ul>
+      </div>
 
       <AddFab
         onClick={() => {
