@@ -2,7 +2,6 @@ import { isEmpty } from 'lodash'
 import partition from 'lodash/fp/partition'
 import { GroceryItem } from 'types'
 
-import { AccordionSummary } from '../../components/AccordionSummary'
 import { GroceryItems } from './GroceryItems'
 
 export type GroceryLineItemProps = {
@@ -15,20 +14,22 @@ export default function GroceryMasterList({ groceries }: { groceries: GroceryIte
   const [aldi, schnucks] = partition('isAldi', groceries)
 
   return (
-    <div className="divide-y-2">
+    <div className="">
       {!isEmpty(aldi) ? (
-        <div className="px-6 py-4">
-          <AccordionSummary label={`Aldi: ${aldi.length}`}>
-            <GroceryItems items={aldi} />
-          </AccordionSummary>
-        </div>
+        <details className="px-6 py-4">
+          <summary>
+            <div className="inline">{`Aldi: ${aldi.length}`}</div>
+          </summary>
+          <GroceryItems items={aldi} />
+        </details>
       ) : null}
       {!isEmpty(schnucks) ? (
-        <div className="px-6 py-4">
-          <AccordionSummary label={`Schnucks: ${schnucks.length}`}>
-            <GroceryItems items={schnucks} />
-          </AccordionSummary>
-        </div>
+        <details className="px-6 py-4">
+          <summary>
+            <div className="inline">{`Schnucks: ${schnucks.length}`}</div>
+          </summary>
+          <GroceryItems items={aldi} />
+        </details>
       ) : null}
     </div>
   )

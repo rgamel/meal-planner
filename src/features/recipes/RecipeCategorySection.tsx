@@ -1,5 +1,4 @@
 import { useCategories } from 'app/hooks'
-import { Accordion } from 'components/Accordion'
 import { titleCase } from 'helpers'
 import { useNavigate } from 'react-router-dom'
 import { Recipe } from 'types'
@@ -17,17 +16,17 @@ export function RecipeCategorySection({ recipes, categoryId }: RecipeSectionProp
   const nav = useNavigate()
 
   return (
-    <div className="mb-4">
-      <Accordion
-        heading={<h2 className="">{label}</h2>}
-        content={
-          <ul>
-            {recipes.map((r) => (
-              <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
-            ))}
-          </ul>
-        }
-      />
-    </div>
+    <details open className="">
+      <summary className="my-4 cursor-pointer">
+        <div className="post-title inline">{label}</div>
+      </summary>
+      {
+        <ul className="">
+          {recipes.map((r) => (
+            <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
+          ))}
+        </ul>
+      }
+    </details>
   )
 }
