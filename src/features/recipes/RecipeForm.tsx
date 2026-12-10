@@ -117,13 +117,13 @@ export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProp
         />
       </div>
 
-      <div className="bg-teal-400 pt-2">
-        <p className="mb-2 text-gray-600">Please add ingredients for your recipe below:</p>
+      <div className="pt-2">
+        <p className="mb-2">Please add ingredients for your recipe below:</p>
         <IngredientInput commitGroceryItem={commitGroceryItem} />
       </div>
 
       <div className="pt-2">
-        <p className="m-0 text-gray-600">Ingredients:</p>
+        <p className="m-0">Ingredients:</p>
         <GroceryItems items={groceries} deleteGroceryItem={deleteGroceryItem} setItems={setGroceries} />
 
         <div id="dialog-actions">
