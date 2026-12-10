@@ -53,7 +53,7 @@ export default function ComboBox({
 
   return (
     <Field>
-      <label className="text-gray-600">{label}</label>
+      <label>{label}</label>
       {description && <Description className="hidden">{description}</Description>}
 
       <Combobox value={selected} onChange={setSelected}>
