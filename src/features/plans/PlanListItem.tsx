@@ -31,7 +31,7 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
 
       <button type="button" onClick={handleTogglePinned}>
         <div className="-mt-6">
-          <span className="material-symbols-outlined opacity-50">{icon}</span>
+          <span className="material-symbols-outlined">{icon}</span>
         </div>
       </button>
     </div>
