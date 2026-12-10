@@ -24,7 +24,6 @@ export function GroceryItems({ items, setItems, deleteGroceryItem }: GroceryItem
   const getItemStyle = (_: boolean, draggableStyle: DraggingStyle | NotDraggingStyle | undefined) => ({
     padding: 0,
     margin: `0 0 16 0`,
-    background: '#FFF',
     ...draggableStyle,
   })
 
