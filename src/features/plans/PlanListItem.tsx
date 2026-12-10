@@ -22,14 +22,12 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
 
   return (
     <ul className="flex justify-between px-6 py-4">
-      <RouterLink to={`/plans/${id}`}>
-        <li key={id}>
-          <div className="w-full">
-            <h3 className="text-lg font-semibold">{label}</h3>
-            <p className="mt-1 text-sm leading-5">{recipeNames}</p>
-          </div>
-        </li>
-      </RouterLink>
+      <li key={id}>
+        <RouterLink to={`/plans/${id}`}>
+          <h3 className="text-lg font-semibold">{label}</h3>
+        </RouterLink>
+        <p className="mt-1 text-sm leading-5">{recipeNames}</p>
+      </li>
 
       <button type="button" onClick={handleTogglePinned}>
         <div className="-mt-6">
