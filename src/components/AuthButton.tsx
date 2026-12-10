@@ -1,16 +1,14 @@
-import { Avatar } from '@mui/material'
-import Icon from '@mui/material/Icon'
-import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
 import { useUserStore } from 'app/useUserStore'
-import { MouseEvent, useState } from 'react'
+import { useState } from 'react'
 
 import { Button } from './Button'
 
 export function AuthButton() {
   const [user, signInUser, signOutUser] = useUserStore((state) => [state.user, state.signInUser, state.signOutUser])
-  const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const displayName = user?.displayName ?? ''
+  const photoUrl = user?.photoURL ?? ''
+  const label = `Sign ${!user ? 'in with Google' : 'out'}`
 
   function handleClick() {
     if (!user) {
@@ -20,43 +18,37 @@ export function AuthButton() {
     void signOutUser()
   }
 
-  function handleOpenUserMenu(event: MouseEvent<HTMLElement>) {
-    setAnchorElUser(event.currentTarget)
+  function handleToggleUserMenu() {
+    setMenuOpen((prev) => !prev)
   }
 
   function handleCloseUserMenu() {
-    setAnchorElUser(null)
+    setMenuOpen(false)
   }
 
-  const displayName = user?.displayName ?? ''
-  const photoUrl = user?.photoURL ?? ''
-  const label = `Sign ${!user ? 'in with Google' : 'out'}`
-
   return (
-    <div>
-      <IconButton onClick={handleOpenUserMenu}>
-        {!user ? <Icon>login</Icon> : <Avatar alt={displayName} src={photoUrl} />}
-      </IconButton>
-      <Menu
-        id="menu-userauth"
-        anchorEl={anchorElUser}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        keepMounted
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        open={Boolean(anchorElUser)}
-        onClose={handleCloseUserMenu}
-        sx={{ mt: '45px' }}
-      >
-        <MenuItem onClick={handleCloseUserMenu}>
-          <Button onClick={handleClick}>{label}</Button>
-        </MenuItem>
-      </Menu>
+    <div className="popover-trigger">
+      <Button className="relative" onClick={handleToggleUserMenu}>
+        {!user ? (
+          <span className="material-icons -ml-1">login</span>
+        ) : (
+          <img className="max-h-8 rounded-full" src={photoUrl} alt={displayName} />
+        )}
+      </Button>
+
+      {menuOpen && (
+        <div className="popover-content">
+          <Button
+            className="absolute right-3 min-w-20"
+            onClick={() => {
+              handleClick()
+              handleCloseUserMenu()
+            }}
+          >
+            {label}
+          </Button>
+        </div>
+      )}
     </div>
   )
 }
