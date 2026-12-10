@@ -1,5 +1,6 @@
 import { useUserStore } from 'app/useUserStore'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { Button } from './Button'
 
@@ -9,12 +10,15 @@ export function AuthButton() {
   const displayName = user?.displayName ?? ''
   const photoUrl = user?.photoURL ?? ''
   const label = `Sign ${!user ? 'in with Google' : 'out'}`
+  const nav = useNavigate()
 
-  function handleClick() {
+  async function handleClick() {
     if (user) {
-      void signOutUser()
+      await signOutUser()
+      nav('/')
     } else {
-      void signInUser()
+      await signInUser()
+      nav('/plans')
     }
   }
 
@@ -40,8 +44,8 @@ export function AuthButton() {
         <div className="popover-content">
           <Button
             className="absolute right-3 min-w-20"
-            onClick={() => {
-              handleClick()
+            onClick={async () => {
+              await handleClick()
               handleCloseUserMenu()
             }}
           >
