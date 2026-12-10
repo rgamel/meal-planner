@@ -17,7 +17,7 @@ export function RecipeCategorySection({ recipes, categoryId }: RecipeSectionProp
   const nav = useNavigate()
 
   return (
-    <div className="">
+    <div className="mb-4">
       <Accordion
         heading={<h2 className="">{label}</h2>}
         content={

@@ -1,7 +1,6 @@
 import { usePlans, useSelectedRecipes } from 'app/hooks'
 import { RecipesContext } from 'app/recipeContext'
 import { Button } from 'components/Button'
-import { Card } from 'components/Card'
 import { PageTitle } from 'components/PageTitle'
 import { AddFab } from 'features/groceries/AddFab'
 import { EmptyPlanMessage } from 'features/plans/EmptyPlanMessage'
@@ -21,35 +20,29 @@ export default function Recipes() {
   const recipesByCategory = groupBy('categoryId', recipesMemo)
 
   return (
-    <>
+    <div className="mx-4">
       {selectedPlanId ? (
         <PageTitle>
           <RouterLink to={`/plans/${selectedPlanId}`}>{plans[selectedPlanId].name}</RouterLink>
         </PageTitle>
       ) : null}
-      <div>
-        <Card>
-          {!recipesMemo.length ? (
-            <EmptyPlanMessage />
-          ) : (
-            <ul className="font-regular divided-y">
-              {Object.keys(recipesByCategory).map((categoryId) => (
-                <RecipeCategorySection
-                  key={categoryId}
-                  recipes={recipesByCategory[categoryId]}
-                  categoryId={categoryId}
-                />
-              ))}
-            </ul>
-          )}
+      <div className="mb-10">
+        {!recipesMemo.length ? (
+          <EmptyPlanMessage />
+        ) : (
+          <ul className="font-regular">
+            {Object.keys(recipesByCategory).map((categoryId) => (
+              <RecipeCategorySection key={categoryId} recipes={recipesByCategory[categoryId]} categoryId={categoryId} />
+            ))}
+          </ul>
+        )}
 
-          <AddFab onClick={() => nav('new')} />
-        </Card>
+        <AddFab onClick={() => nav('new')} />
         <div className="m-2 flex">
           <Button onClick={clearAllSelected}>Clear Selected</Button>
           <Button onClick={() => nav('/groceries')}>Groceries</Button>
         </div>
       </div>
-    </>
+    </div>
   )
 }
