@@ -22,5 +22,5 @@
 }
 
 .divided-y {
-  @apply divide-y-2 divide-gray-100
+  @apply divide-y-2 divide-gray-100;
 }
