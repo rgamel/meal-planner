@@ -22,7 +22,7 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
 
   return (
     <ul className="flex justify-between px-6 py-4">
-      <RouterLink to={`${id}`}>
+      <RouterLink to={`/plans/${id}`}>
         <li key={id}>
           <div className="w-full">
             <h3 className="text-lg font-semibold">{label}</h3>
