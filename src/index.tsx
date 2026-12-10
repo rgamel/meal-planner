@@ -1,4 +1,3 @@
-import { CssBaseline } from '@mui/material'
 import { UpsertRecipe } from 'features/recipes/UpsertRecipe'
 import { ConfirmProvider } from 'material-ui-confirm'
 import React from 'react'
@@ -34,6 +33,5 @@ root.render(
         </BrowserRouter>
       </ConfirmProvider>
     </RecipesContextProvider>
-    <CssBaseline />
   </React.StrictMode>,
 )
