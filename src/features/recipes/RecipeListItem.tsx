@@ -1,9 +1,7 @@
 import { useSelectedRecipes } from 'app/hooks'
-import { useCallback, useMemo } from 'react'
+import { Button } from 'components/Button'
 import { Recipe } from 'types'
 
-import { IconButton } from '../../components/Button'
-import { Edit } from '../../components/icons/Edit'
 import { titleCase } from '../../helpers'
 
 type RecipeListItemProps = {
@@ -27,14 +25,12 @@ export default function RecipeListItem({ recipe, editRecipe }: RecipeListItemPro
   return (
     <li className="flex flex-row justify-between">
       <div className="flex flex-row items-center">
-        <input type="checkbox" className="mr-2" checked={checked} onChange={handleChange} />
+        <input type="checkbox" className="mr-2 min-h-4 min-w-4" checked={checked} onChange={handleChange} />
         <div className="text-md">{label}</div>
       </div>
-      <IconButton className="" onClick={onClickEdit}>
-        <div className="-mb-2">
-          <Edit className="stroke-gray-600" />
-        </div>
-      </IconButton>
+      <Button onClick={onClickEdit}>
+        <span className="material-icons">edit</span>
+      </Button>
     </li>
   )
 }

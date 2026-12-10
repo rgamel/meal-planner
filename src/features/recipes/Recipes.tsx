@@ -20,13 +20,13 @@ export default function Recipes() {
   const recipesByCategory = groupBy('categoryId', recipesMemo)
 
   return (
-    <div className="mx-4">
+    <div>
       {selectedPlanId ? (
         <PageTitle>
           <RouterLink to={`/plans/${selectedPlanId}`}>{plans[selectedPlanId].name}</RouterLink>
         </PageTitle>
       ) : null}
-      <div className="mb-10">
+      <div>
         {!recipesMemo.length ? (
           <EmptyPlanMessage />
         ) : (
@@ -38,7 +38,7 @@ export default function Recipes() {
         )}
 
         <AddFab onClick={() => nav('new')} />
-        <div className="m-2 flex">
+        <div className="actions">
           <Button onClick={clearAllSelected}>Clear Selected</Button>
           <Button onClick={() => nav('/groceries')}>Groceries</Button>
         </div>

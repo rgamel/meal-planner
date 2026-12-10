@@ -16,17 +16,19 @@ export function RecipeCategorySection({ recipes, categoryId }: RecipeSectionProp
   const nav = useNavigate()
 
   return (
-    <details open className="">
-      <summary className="my-4 cursor-pointer">
-        <div className="post-title inline">{label}</div>
-      </summary>
-      {
-        <ul className="">
-          {recipes.map((r) => (
-            <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
-          ))}
-        </ul>
-      }
-    </details>
+    <section className="stack">
+      <details open className="post-group">
+        <summary className="my-4 cursor-pointer">
+          <div className="post-title inline">{label}</div>
+        </summary>
+        {
+          <ul className="list-plain member-directory member-directory-grid">
+            {recipes.map((r) => (
+              <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
+            ))}
+          </ul>
+        }
+      </details>
+    </section>
   )
 }
