@@ -1,4 +1,3 @@
-import { TextField } from '@mui/material'
 import { Button } from 'components/Button'
 import { Input } from 'components/Input'
 import Fraction from 'fraction.js'
@@ -55,15 +54,6 @@ function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
         label="Quantity"
         name="quantity"
         required
-      />
-      <TextField
-        error={quantity.length > 0 && !validQuantity}
-        value={quantity}
-        onChange={handleChangeQuantity}
-        fullWidth
-        label="Quantity"
-        required
-        sx={{ mb: 2 }}
       />
       <Autocomplete
         suggestions={uomsMemo}
