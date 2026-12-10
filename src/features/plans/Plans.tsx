@@ -15,19 +15,26 @@ export default function Plans() {
   return (
     <div className="pb-24">
       <PageTitle>Meal Plans</PageTitle>
-      {!isEmpty(pinnedPlans) && (
-        <div className="mb-4 border-b-1">
-          {[...pinnedPlans].sort(planNameComparator).map((plan) => (
-            <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
+
+      <section className="post-group">
+        <h3 className="post-group-title">Pinned</h3>
+        {!isEmpty(pinnedPlans) && (
+          <div className="post-list mb-4">
+            {[...pinnedPlans].sort(planNameComparator).map((plan) => (
+              <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="post-group">
+        <h3 className="post-group-title">Unpinned</h3>
+        <div className="post-list">
+          {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
+            <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} />
           ))}
         </div>
-      )}
-
-      <div>
-        {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
-          <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} />
-        ))}
-      </div>
+      </section>
 
       <AddFab
         onClick={() => {

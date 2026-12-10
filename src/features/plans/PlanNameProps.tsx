@@ -8,11 +8,7 @@ type PlanNameProps = {
 
 export function PlanName({ editingName, planName, onInputChange }: PlanNameProps) {
   if (!editingName) {
-    return (
-      <PageTitle>
-        <span className="align-middle">{planName}</span>
-      </PageTitle>
-    )
+    return <PageTitle>{planName}</PageTitle>
   }
   return (
     <input
