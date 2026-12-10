@@ -3,7 +3,6 @@ import { AddFab } from 'features/groceries/AddFab'
 import { isEmpty } from 'lodash/fp'
 import { useState } from 'react'
 
-import { Card } from '../../components/Card'
 import { PageTitle } from '../../components/PageTitle'
 import { CreatePlanDialog } from './CreatePlanDialog'
 import { PlanListItem } from './PlanListItem'
@@ -17,22 +16,20 @@ export default function Plans() {
     <div className="pb-24">
       <PageTitle>Meal Plans</PageTitle>
       {!isEmpty(pinnedPlans) && (
-        <Card>
-          <ul className="divided-y">
-            {[...pinnedPlans].sort(planNameComparator).map((plan) => (
-              <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      <Card>
         <ul className="divided-y">
-          {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
-            <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} />
+          {[...pinnedPlans].sort(planNameComparator).map((plan) => (
+            <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} isPinned />
           ))}
         </ul>
-      </Card>
+      )}
+
+      <hr />
+
+      <ul className="divided-y">
+        {[...unpinnedPlans].sort(planNameComparator).map((plan) => (
+          <PlanListItem key={plan.id} id={plan.id} name={plan.name} togglePinned={togglePinned} />
+        ))}
+      </ul>
 
       <AddFab
         onClick={() => {

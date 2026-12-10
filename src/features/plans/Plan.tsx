@@ -1,6 +1,5 @@
 import { usePlans } from 'app/hooks'
 import { IconButton } from 'components/Button'
-import { Card } from 'components/Card'
 import { Edit } from 'components/icons/Edit'
 import { Save } from 'components/icons/Save'
 import { isEmpty } from 'lodash/fp'
@@ -28,11 +27,9 @@ export default function Plan(): JSX.Element {
     <>
       <PlanHeader />
       {hasRecipes ? (
-        <Card>
-          {(plan?.recipes || []).map((recipeWithQuantity: { id: string; quantity: string }) => (
-            <PlanItem recipeWithQuantity={recipeWithQuantity} key={recipeWithQuantity.id} planId={planId} />
-          ))}
-        </Card>
+        (plan?.recipes || []).map((recipeWithQuantity: { id: string; quantity: string }) => (
+          <PlanItem recipeWithQuantity={recipeWithQuantity} key={recipeWithQuantity.id} planId={planId} />
+        ))
       ) : (
         <EmptyPlanMessage />
       )}
