@@ -11,11 +11,11 @@ export function AuthButton() {
   const label = `Sign ${!user ? 'in with Google' : 'out'}`
 
   function handleClick() {
-    if (!user) {
+    if (user) {
+      void signOutUser()
+    } else {
       void signInUser()
-      return
     }
-    void signOutUser()
   }
 
   function handleToggleUserMenu() {
