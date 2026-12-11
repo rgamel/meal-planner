@@ -6,6 +6,28 @@ import { Dispatch, SetStateAction, useContext } from 'react'
 import { db } from './firebase'
 import { RecipesContext } from './recipeContext'
 
+const MS_IN_FIVE_MINUTES = 300_000
+
+function persist(collection: Record<string, any>, collectionName: string, timestamp: number): void {
+  const data = { collection, ttl: timestamp + MS_IN_FIVE_MINUTES }
+  localStorage.setItem(collectionName, JSON.stringify(data))
+}
+
+function retrieve(collectionName: string) {
+  const now = Date.now()
+  try {
+    const retrieved = JSON.parse(localStorage.getItem(collectionName) ?? '')
+    if (retrieved.ttl < now) {
+      localStorage.removeItem(collectionName)
+      return null
+    }
+    return retrieved
+  } catch (err) {
+    console.error('problem retrieving data: ', err)
+    return null
+  }
+}
+
 export function useFirebase() {
   function mapCollectionById(snapshot: QuerySnapshot<DocumentData>) {
     const result: Record<string, DocumentData & { id: string }> = {}
@@ -16,8 +38,15 @@ export function useFirebase() {
   }
 
   async function getCollection(collectionName: string): Promise<Record<string, DocumentData & { id: string }>> {
+    // add in some rudimentary caching??
+    const cached = retrieve(collectionName)
+
+    if (cached) return cached
+
     const c = await getDocs(collection(db, collectionName))
-    return formatCollectionAsList(c)
+    const mapped = mapCollectionById(c)
+    persist(mapped, collectionName, Date.now())
+    return mapped
   }
 
   async function addRecord<T>(listName: string, id: string, item: Record<string, T>) {
