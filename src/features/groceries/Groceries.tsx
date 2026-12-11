@@ -22,6 +22,7 @@ function Groceries() {
   const handleCloseDialog = () => {
     setIsGroceryDialogOpen(false)
   }
+  const handleOpenDialog = () => setIsGroceryDialogOpen(true)
 
   const handleSave = (quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) => {
     const selectedPlanWithNewItem = addNewGroceryItemToPlan(
@@ -54,7 +55,7 @@ function Groceries() {
         handleCloseDialog={handleCloseDialog}
         handleSave={handleSave}
       />
-      <AddFab onClick={() => setIsGroceryDialogOpen(true)} />
+      <AddFab onClick={handleOpenDialog} />
     </div>
   ) : (
     <div className="my-6 flex justify-center">
