@@ -97,16 +97,6 @@ export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProp
           required
         />
 
-        {/* <TextField */}
-        {/*   label="Recipe name" */}
-        {/*   variant="outlined" */}
-        {/*   fullWidth */}
-        {/*   value={recipeName} */}
-        {/*   onChange={handleSetRecipeName} */}
-        {/*   required */}
-        {/*   sx={{ mb: 1 }} */}
-        {/* /> */}
-
         <Autocomplete
           suggestions={Object.values(categories)}
           label="Category"
