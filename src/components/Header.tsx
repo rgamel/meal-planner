@@ -1,7 +1,7 @@
 import { AuthButton } from 'components/AuthButton'
 import { Link as RouterLink } from 'react-router-dom'
 
-export function Home() {
+export function Header() {
   return (
     <header className="site-header">
       <div className="float-right">
