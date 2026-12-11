@@ -1,4 +1,5 @@
 import { useUserStore } from 'app/useUserStore'
+import { Footer } from 'Footer'
 import { Home } from 'features/home/Home'
 import { Outlet } from 'react-router-dom'
 
@@ -10,19 +11,5 @@ export default function App() {
       {user && <Outlet />}
       <Footer />
     </main>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-main">
-        <nav className="footer-list">
-          <a target="_blank" href="https://console.firebase.google.com/project/mealplanner-ddb4f/overview">
-            Admin
-          </a>
-        </nav>
-      </div>
-    </footer>
   )
 }
