@@ -1,11 +1,11 @@
 import { usePlans } from 'app/hooks'
-import { Button, IconButton } from 'components/Button'
+import { IconButton } from 'components/Button'
 import { ArrowBack } from 'components/icons/ArrowBack'
 import { titleCase } from 'helpers'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { Plan as IPlan } from 'types'
 
-import { ActionButton } from './Plan'
 import { PlanName } from './PlanNameProps'
 
 export function PlanHeader(): JSX.Element {
@@ -42,5 +42,39 @@ export function PlanHeader(): JSX.Element {
       <PlanName editingName={editingName} planName={planName} onInputChange={onInputChange} />
       <ActionButton editing={editingName} setEditingName={setEditingName} plan={plan} planName={planName} />
     </div>
+  )
+}
+
+function ActionButton({
+  editing,
+  plan,
+  planName,
+  setEditingName,
+}: {
+  plan: IPlan
+  planName: string
+  editing: boolean
+  setEditingName(input: boolean): void
+}) {
+  const { updatePlan } = usePlans()
+
+  function startEditingName() {
+    setEditingName(true)
+  }
+
+  function stopEditingName() {
+    updatePlan({ ...plan, name: planName })
+    setEditingName(false)
+  }
+
+  const clickHandler = editing ? stopEditingName : startEditingName
+  const icon = editing ? 'save' : 'edit'
+
+  return (
+    <IconButton className="" onClick={clickHandler}>
+      <div className="opacity-50">
+        <span className="material-icons">{icon}</span>
+      </div>
+    </IconButton>
   )
 }
