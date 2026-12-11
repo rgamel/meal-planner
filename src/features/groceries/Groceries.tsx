@@ -1,6 +1,7 @@
 import { Button } from 'components/Button'
 import { PageTitle } from 'components/PageTitle'
 import Fraction from 'fraction.js'
+import { isEmpty, partition } from 'lodash/fp'
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -30,7 +31,8 @@ function Groceries() {
     updatePlan(selectedPlanWithNewItem)
     handleCloseDialog()
   }
-
+  const groceries = getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)
+  const [aldi, schnucks] = partition('isAldi', groceries)
   return selectedPlanId ? (
     <div>
       <div className="flex justify-center">
@@ -38,10 +40,13 @@ function Groceries() {
           <RouterLink to={`/plans/${selectedPlanId}`}>{plans[selectedPlanId].name}</RouterLink>
         </PageTitle>
       </div>
-      <div>
-        <GroceryList groceries={getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)} />
-      </div>
-      <div className="my-2 flex flex-row justify-center">
+
+      <section className="stack">
+        {!isEmpty(aldi) && <GroceryList groceries={aldi} isAldi />}
+        {!isEmpty(schnucks) && <GroceryList groceries={schnucks} />}
+      </section>
+
+      <div className="actions">
         <Button onClick={clearAllShopped}>Clear All</Button>
       </div>
       <AddGroceryItemModal
