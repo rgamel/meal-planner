@@ -1,6 +1,7 @@
 import { usePlans } from 'app/hooks'
 import { Button } from 'components/Button'
 import { DialogTitle } from 'components/DialogTitle'
+import { Input } from 'components/Input'
 import { useState } from 'react'
 
 type CreatePlanDialogProps = {
@@ -15,29 +16,35 @@ export function CreatePlanDialog({ setIsPlanDialogOpen }: CreatePlanDialogProps)
     setPlanName(e.target.value)
   }
 
+  function handleClose() {
+    console.log('hello world')
+    setIsPlanDialogOpen(false)
+  }
+
   function handleClick() {
     addNewPlan(planName)
-    setIsPlanDialogOpen(false)
+    handleClose()
   }
 
   const canCreate = planName.trim() !== ''
 
   return (
-    <dialog open className="w-full">
+    <dialog open className="w-full" onClose={handleClose} closedby="any">
       <div className="mx-6 my-4 space-y-4">
         <DialogTitle>Create Plan</DialogTitle>
         <div className="flex flex-col">
           <form className="member-searchbar">
-            <input
-              id="planNameInput"
-              // className="block w-full rounded-t-lg py-2 pr-20 pl-6 text-lg ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-blue-600 focus:ring-inset"
-              placeholder="Plan name"
-              className="member-search-input"
+            <Input
+              // id="planNameInput"
+              placeholder="Type your plan's name here"
+              inputClassName="member-search-input"
               value={planName}
               onChange={onNameChange}
+              name="planName"
+              label="Plan Name"
             />
             <div className="actions">
-              <Button variant="text" onClick={() => setIsPlanDialogOpen(false)}>
+              <Button variant="text" onClick={handleClose}>
                 Cancel
               </Button>
               <Button
