@@ -7,7 +7,7 @@ import { db } from './firebase'
 import { RecipesContext } from './recipeContext'
 
 export function useFirebase() {
-  function formatCollectionAsList(snapshot: QuerySnapshot<DocumentData>) {
+  function mapCollectionById(snapshot: QuerySnapshot<DocumentData>) {
     const result: Record<string, DocumentData & { id: string }> = {}
     snapshot.forEach((document) => {
       result[document.id] = { ...document.data(), id: document.id }
@@ -15,7 +15,7 @@ export function useFirebase() {
     return result
   }
 
-  async function getCollection(collectionName: string) {
+  async function getCollection(collectionName: string): Promise<Record<string, DocumentData & { id: string }>> {
     const c = await getDocs(collection(db, collectionName))
     return formatCollectionAsList(c)
   }
