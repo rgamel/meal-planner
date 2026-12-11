@@ -1,5 +1,5 @@
 import { usePlans } from 'app/hooks'
-import { IconButton } from 'components/Button'
+import { Button, IconButton } from 'components/Button'
 import { ArrowBack } from 'components/icons/ArrowBack'
 import { titleCase } from 'helpers'
 import { useEffect, useState } from 'react'
@@ -34,6 +34,7 @@ export function PlanHeader(): JSX.Element {
 
   return (
     <div className="align-center flex flex-row justify-around">
+      {/* <Button onClick={navToPlans}>Back</Button> */}
       <IconButton className="m-2 p-2" onClick={navToPlans}>
         <div className="opacity-50">
           <ArrowBack />
