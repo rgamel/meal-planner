@@ -8,7 +8,7 @@ import { RecipesContext } from './recipeContext'
 
 export function useFirebase() {
   function formatCollectionAsList(snapshot: QuerySnapshot<DocumentData>) {
-    const result = {} as any // TODO: figure out this type
+    const result: Record<string, DocumentData & { id: string }> = {}
     snapshot.forEach((document) => {
       result[document.id] = { ...document.data(), id: document.id }
     })
