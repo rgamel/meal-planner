@@ -1,4 +1,3 @@
-import { Dialog } from '@mui/material'
 import { usePlans } from 'app/hooks'
 import { Button } from 'components/Button'
 import { DialogTitle } from 'components/DialogTitle'
@@ -11,10 +10,6 @@ type CreatePlanDialogProps = {
 export function CreatePlanDialog({ setIsPlanDialogOpen }: CreatePlanDialogProps) {
   const [planName, setPlanName] = useState('')
   const { addNewPlan } = usePlans()
-
-  function openDialog() {
-    setIsPlanDialogOpen(false)
-  }
 
   function onNameChange(e: { target: { value: string } }) {
     setPlanName(e.target.value)
