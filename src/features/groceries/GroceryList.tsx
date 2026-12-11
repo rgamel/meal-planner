@@ -4,12 +4,6 @@ import { GroceryItem } from 'types'
 
 import { GroceryItems } from './GroceryItems'
 
-export type GroceryLineItemProps = {
-  groceryItem: GroceryItem
-  deleteGroceryItem?: (item: GroceryItem) => void
-  itemId: string
-}
-
 export default function GroceryMasterList({ groceries }: { groceries: GroceryItem[] }) {
   const [aldi, schnucks] = partition('isAldi', groceries)
 

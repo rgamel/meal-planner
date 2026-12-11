@@ -1,11 +1,12 @@
 import { Fieldset } from '@headlessui/react'
 import { Button, DeleteButton } from 'components/Button'
+import { ConfirmDialogAsync } from 'components/ConfirmDialog'
 import { Input } from 'components/Input'
 import { GroceryItems } from 'features/groceries/GroceryItems'
 import Fraction from 'fraction.js'
-import { isNil, noop } from 'lodash'
-import { useConfirm } from 'material-ui-confirm'
+import { isNil } from 'lodash'
 import { ChangeEvent, useEffect, useMemo, useState } from 'react'
+import { useDialog } from 'react-dialog-async'
 import { EntityOptionType, GroceryItem, Recipe } from 'types'
 
 import { useRecipes, useCategories } from '../../app/hooks'
@@ -24,7 +25,7 @@ export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProp
   const [groceries, setGroceries] = useState<GroceryItem[]>([])
   const [category, setCategory] = useState<EntityOptionType | null>(null)
   const [recipeName, setRecipeName] = useState('')
-  const confirm = useConfirm()
+  const dialog = useDialog(ConfirmDialogAsync)
 
   useEffect(() => {
     // TODO: get rid of this useEffect, use the props as default values for state instead
@@ -72,17 +73,14 @@ export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProp
     handleClose()
   }
 
-  function handleDelete(id: string) {
-    confirm({
-      title: `Delete ${recipeName}?`,
-      description: 'This cannot be undone',
-      confirmationButtonProps: { color: 'error', variant: 'contained' },
+  async function handleDelete(id: string) {
+    const result = await dialog.open({
+      message: `Delete ${recipeName}? This cannot be undone.`,
     })
-      .then(() => {
-        deleteRecipe(id)
-        handleClose()
-      })
-      .catch(noop)
+    if (result?.confirmed) {
+      deleteRecipe(id)
+      handleClose()
+    }
   }
 
   return (

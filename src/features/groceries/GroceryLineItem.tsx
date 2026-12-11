@@ -3,8 +3,13 @@ import { IconButton } from 'components/Button'
 import { Delete } from 'components/icons/Delete'
 import { DragHandle } from 'components/icons/DragHandle'
 import { titleCase } from 'helpers'
+import { GroceryItem } from 'types'
 
-import { GroceryLineItemProps } from './GroceryList'
+export type GroceryLineItemProps = {
+  groceryItem: GroceryItem
+  deleteGroceryItem?: (item: GroceryItem) => void
+  itemId: string
+}
 
 export function GroceryLineItem({ groceryItem, deleteGroceryItem, itemId }: GroceryLineItemProps) {
   const { uoms } = useUoms()
