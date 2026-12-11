@@ -41,7 +41,7 @@ export function useFirebase() {
     // add in some rudimentary caching??
     const cached = retrieve(collectionName)
 
-    if (cached) return cached
+    if (cached) return cached.collection
 
     const c = await getDocs(collection(db, collectionName))
     const mapped = mapCollectionById(c)
