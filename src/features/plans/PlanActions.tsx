@@ -1,8 +1,9 @@
 import { usePlans } from 'app/hooks'
 import { Button, DeleteButton } from 'components/Button'
-import { isEmpty, noop } from 'lodash/fp'
-import { useConfirm } from 'material-ui-confirm'
+import { ConfirmDialogAsync } from 'components/ConfirmDialog'
+import { isEmpty } from 'lodash/fp'
 import { useCallback } from 'react'
+import { useDialog } from 'react-dialog-async'
 import { useNavigate } from 'react-router-dom'
 import { Plan as IPlan } from 'types'
 
@@ -14,7 +15,7 @@ type PlanActionsProps = {
 export function PlanActions({ planId, plan }: PlanActionsProps) {
   const { setSelectedPlanId, deletePlan } = usePlans()
   const nav = useNavigate()
-  const confirm = useConfirm()
+  const dialog = useDialog(ConfirmDialogAsync)
 
   const navToRecipes = useCallback(() => {
     setSelectedPlanId(planId)
@@ -28,17 +29,12 @@ export function PlanActions({ planId, plan }: PlanActionsProps) {
 
   const hasRecipes = !isEmpty(plan?.recipes ?? [])
 
-  const handleDelete = () => {
-    confirm({
-      title: `Delete ${plan.name}?`,
-      description: 'This cannot be undone',
-      confirmationButtonProps: { color: 'error', variant: 'contained' },
-    })
-      .then(() => {
-        deletePlan(planId)
-        nav('/plans')
-      })
-      .catch(noop)
+  async function handleDelete() {
+    const result = await dialog.open({ message: `Delete ${plan.name}? This cannot be undone.` })
+    if (result?.confirmed) {
+      deletePlan(planId)
+      nav('/plans')
+    }
   }
 
   return (
