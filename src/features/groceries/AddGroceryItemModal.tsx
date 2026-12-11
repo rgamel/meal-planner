@@ -1,4 +1,3 @@
-import { Dialog } from '@mui/material'
 import { DialogTitle } from 'components/DialogTitle'
 import IngredientInput from 'features/recipes/IngredientInput'
 import Fraction from 'fraction.js'
@@ -11,11 +10,11 @@ type AddGroceryItemModalProps = {
 
 export function AddGroceryItemModal({ isGroceryDialogOpen, handleSave, handleCloseDialog }: AddGroceryItemModalProps) {
   return (
-    <Dialog open={isGroceryDialogOpen} onClose={handleCloseDialog}>
+    <dialog open={isGroceryDialogOpen} onClose={handleCloseDialog}>
       <div className="mx-6 my-4 space-y-4">
         <DialogTitle>Add Grocery Item</DialogTitle>
         <IngredientInput commitGroceryItem={handleSave} />
       </div>
-    </Dialog>
+    </dialog>
   )
 }
