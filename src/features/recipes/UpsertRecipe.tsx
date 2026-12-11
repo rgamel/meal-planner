@@ -1,12 +1,11 @@
-import { RecipesContext } from 'app/recipeContext'
+import { useRecipes } from 'app/hooks'
 import { DialogTitle } from 'components/DialogTitle'
-import { useContext } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import RecipeForm from './RecipeForm'
 
 export function UpsertRecipe() {
-  const { recipes } = useContext(RecipesContext)
+  const { recipes } = useRecipes()
   const params = useParams()
   const id = params.id ?? ''
   const recipeToEdit = recipes[id]
@@ -18,7 +17,7 @@ export function UpsertRecipe() {
   }
 
   return (
-    <div className="space-y-4 p-10">
+    <div className="space-y-4">
       <DialogTitle>{`${recipeToEdit ? 'Edit' : 'Create'} Recipe`}</DialogTitle>
       <RecipeForm recipeToEdit={recipeToEdit} handleClose={handleClose} />
     </div>

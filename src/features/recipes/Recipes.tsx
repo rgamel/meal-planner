@@ -1,17 +1,15 @@
-import { usePlans, useSelectedRecipes } from 'app/hooks'
-import { RecipesContext } from 'app/recipeContext'
+import { usePlans, useRecipes, useSelectedRecipes } from 'app/hooks'
 import { Button } from 'components/Button'
 import { PageTitle } from 'components/PageTitle'
 import { AddFab } from 'features/groceries/AddFab'
 import { EmptyPlanMessage } from 'features/plans/EmptyPlanMessage'
 import groupBy from 'lodash/fp/groupBy'
-import { useContext } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 
 import { RecipeCategorySection } from './RecipeCategorySection'
 
 export default function Recipes() {
-  const { recipes } = useContext(RecipesContext)
+  const { recipes } = useRecipes()
   const { clearAllSelected } = useSelectedRecipes()
   const { plans, selectedPlanId } = usePlans()
   const nav = useNavigate()
