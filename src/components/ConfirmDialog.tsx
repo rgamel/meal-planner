@@ -22,7 +22,7 @@ export function ConfirmDialogAsync({
   return (
     <Dialog className="relative z-50" open={isOpen} onClose={onClose}>
       <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
-        <DialogPanel className="confirm-dialog max-w-lg space-y-4 border p-2">
+        <DialogPanel className="dialog max-w-lg space-y-4 border p-2">
           <DialogTitle className="font-bold">Are you sure?</DialogTitle>
           <Description>It's permanent.</Description>
           <p>{data.message ?? 'Are you super sure??'}</p>

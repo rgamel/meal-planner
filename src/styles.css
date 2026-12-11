@@ -365,6 +365,10 @@ small,
   margin-top: 0.55rem;
 }
 
+div.dialog {
+  background-color: var(--codebg)
+}
+
 /* Shared link patterns */
 
 .site-nav a,

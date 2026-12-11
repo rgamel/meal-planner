@@ -31,7 +31,7 @@ export function CreatePlanDialog({ setIsPlanDialogOpen }: CreatePlanDialogProps)
   return (
     <Dialog open onClose={handleClose} className="relative z-50">
       <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
-        <DialogPanel className="confirm-dialog max-w-lg space-y-4 border p-12">
+        <DialogPanel className="dialog max-w-lg space-y-4 border p-12">
           <DialogTitle>Create Plan</DialogTitle>
           <Description>Create a new meal plan.</Description>
           <div className="flex flex-col">
