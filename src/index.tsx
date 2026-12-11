@@ -1,6 +1,6 @@
 import { UpsertRecipe } from 'features/recipes/UpsertRecipe'
-import { ConfirmProvider } from 'material-ui-confirm'
 import React from 'react'
+import { DialogProvider } from 'react-dialog-async'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
@@ -17,7 +17,7 @@ const root = createRoot(container!)
 root.render(
   <React.StrictMode>
     <RecipesContextProvider>
-      <ConfirmProvider>
+      <DialogProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<App />}>
@@ -30,7 +30,7 @@ root.render(
             </Route>
           </Routes>
         </BrowserRouter>
-      </ConfirmProvider>
+      </DialogProvider>
     </RecipesContextProvider>
   </React.StrictMode>,
 )
