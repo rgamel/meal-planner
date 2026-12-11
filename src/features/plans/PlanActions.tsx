@@ -30,7 +30,7 @@ export function PlanActions({ planId, plan }: PlanActionsProps) {
   const hasRecipes = !isEmpty(plan?.recipes ?? [])
 
   async function handleDelete() {
-    const result = await dialog.open({ message: `Delete ${plan.name}? This cannot be undone.` })
+    const result = await dialog.open({ message: `Delete "${plan.name}"? This cannot be undone.` })
     if (result?.confirmed) {
       deletePlan(planId)
       nav('/plans')

@@ -75,7 +75,7 @@ export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProp
 
   async function handleDelete(id: string) {
     const result = await dialog.open({
-      message: `Delete ${recipeName}? This cannot be undone.`,
+      message: `Delete "${recipeName}"? This cannot be undone.`,
     })
     if (result?.confirmed) {
       deleteRecipe(id)
