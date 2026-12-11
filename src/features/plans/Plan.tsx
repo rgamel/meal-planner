@@ -1,7 +1,5 @@
 import { usePlans } from 'app/hooks'
 import { IconButton } from 'components/Button'
-import { Edit } from 'components/icons/Edit'
-import { Save } from 'components/icons/Save'
 import { isEmpty } from 'lodash/fp'
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
@@ -61,12 +59,12 @@ export function ActionButton({
   }
 
   const clickHandler = editing ? stopEditingName : startEditingName
-  const Icon = editing ? Save : Edit
+  const icon = editing ? 'save' : 'edit'
 
   return (
-    <IconButton className="m-2 p-2" onClick={clickHandler}>
+    <IconButton className="" onClick={clickHandler}>
       <div className="opacity-50">
-        <Icon />
+        <span className="material-icons">{icon}</span>
       </div>
     </IconButton>
   )
