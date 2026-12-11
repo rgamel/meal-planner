@@ -19,12 +19,14 @@ function Groceries() {
   const { recipes } = useRecipes()
   const { clearAllShopped } = useShoppedItems()
 
-  const handleCloseDialog = () => {
+  function handleCloseDialog() {
     setIsGroceryDialogOpen(false)
   }
-  const handleOpenDialog = () => setIsGroceryDialogOpen(true)
+  function handleOpenDialog() {
+    return setIsGroceryDialogOpen(true)
+  }
 
-  const handleSave = (quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) => {
+  function handleSave(quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) {
     const selectedPlanWithNewItem = addNewGroceryItemToPlan(
       { quantity: quantity.toString(), uomId, itemId, isAldi },
       plans[selectedPlanId],
@@ -32,6 +34,7 @@ function Groceries() {
     updatePlan(selectedPlanWithNewItem)
     handleCloseDialog()
   }
+
   const groceries = getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)
   const [aldi, schnucks] = partition('isAldi', groceries)
   return selectedPlanId ? (
