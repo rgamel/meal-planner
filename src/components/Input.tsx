@@ -1,4 +1,4 @@
-import { Input as HeadlessInput, Label } from '@headlessui/react'
+import { Description, Field, Input as HeadlessInput, Label } from '@headlessui/react'
 import { clsx } from 'clsx'
 import { ChangeEventHandler } from 'react'
 
@@ -7,6 +7,7 @@ type Props = {
   label: string
   value: string
   onChange: ChangeEventHandler<HTMLInputElement>
+  description?: string
   placeholder?: string
   invalid?: boolean
   disabled?: boolean
@@ -23,6 +24,7 @@ export function Input({
   onChange,
   placeholder,
   invalid,
+  description,
   disabled = false,
   required = false,
   fullwidth = false,
@@ -31,18 +33,21 @@ export function Input({
 }: Readonly<Props>) {
   return (
     <div className={clsx('', fullwidth ? 'w-full' : '')}>
-      <Label className={clsx('', labelClassName)}>{label}</Label>
-      <HeadlessInput
-        invalid={invalid}
-        type="text"
-        name={name}
-        className={clsx('', fullwidth ? 'w-full' : '', inputClassName)}
-        placeholder={placeholder}
-        value={value}
-        disabled={disabled}
-        onChange={onChange}
-        required={required}
-      />
+      <Field>
+        <Label className={clsx('', labelClassName)}>{label}</Label>
+        {description && <Description>{description}</Description>}
+        <HeadlessInput
+          invalid={invalid}
+          type="text"
+          name={name}
+          className={clsx('', fullwidth ? 'w-full' : '', inputClassName)}
+          placeholder={placeholder}
+          value={value}
+          disabled={disabled}
+          onChange={onChange}
+          required={required}
+        />
+      </Field>
     </div>
   )
 }
