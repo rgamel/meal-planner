@@ -23,10 +23,10 @@ export default function RecipeListItem({ recipe, editRecipe }: RecipeListItemPro
   }
 
   return (
-    <li className="flex flex-row justify-between">
-      <div className="flex flex-row items-center">
-        <input type="checkbox" className="mr-2 min-h-4 min-w-4" checked={checked} onChange={handleChange} />
-        <div className="text-md">{label}</div>
+    <li className="flex cursor-pointer flex-row items-baseline justify-between">
+      <div className="" onClick={handleChange}>
+        <input type="checkbox" className="checkbox-inline" checked={checked} onChange={handleChange} />
+        <span className="ml-2">{label}</span>
       </div>
       <Button onClick={onClickEdit}>
         <span className="material-icons">edit</span>
