@@ -23,7 +23,7 @@ export function PlanItem({ recipeWithQuantity, planId }: PlanItemProps): JSX.Ele
       <div className="flex flex-row justify-between">
         <span>{titleCase(recipes[recipeWithQuantity.id]?.name) || recipeWithQuantity.id}</span>
         <span className="flex items-baseline justify-end bg-red-300">
-          {'x'}
+          x
           <QuantitySelect recipeWithQuantity={recipeWithQuantity} />
         </span>
       </div>

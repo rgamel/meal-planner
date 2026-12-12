@@ -3,7 +3,11 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <nav className="footer-list">
-          <a target="_blank" href="https://console.firebase.google.com/project/mealplanner-ddb4f/overview">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://console.firebase.google.com/project/mealplanner-ddb4f/overview"
+          >
             Admin
           </a>
         </nav>

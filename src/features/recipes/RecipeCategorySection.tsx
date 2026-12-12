@@ -21,13 +21,12 @@ export function RecipeCategorySection({ recipes, categoryId }: RecipeSectionProp
         <summary className="my-4 cursor-pointer">
           <div className="post-title inline">{label}</div>
         </summary>
-        {
-          <ul className="list-plain member-directory member-directory-grid">
-            {recipes.map((r) => (
-              <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
-            ))}
-          </ul>
-        }
+
+        <ul className="list-plain member-directory member-directory-grid">
+          {recipes.map((r) => (
+            <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
+          ))}
+        </ul>
       </details>
     </section>
   )

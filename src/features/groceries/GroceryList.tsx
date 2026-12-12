@@ -1,4 +1,3 @@
-import { isEmpty } from 'lodash'
 import { GroceryItem } from 'types'
 
 import { GroceryItems } from './GroceryItems'

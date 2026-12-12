@@ -84,9 +84,9 @@ export default function ComboBox({
                   <Combobox.Option key={suggestion.id} value={suggestion} className={({ active }) => ``}>
                     {({ selected, active }) => (
                       <div className="">
-                        <span className={``}>{suggestion.name}</span>
+                        <span className="">{suggestion.name}</span>
                         {selected ? (
-                          <span className={``}>
+                          <span className="">
                             <CheckmarkIcon />
                           </span>
                         ) : null}

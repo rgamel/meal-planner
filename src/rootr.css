@@ -364,7 +364,7 @@ small,
 }
 
 div.dialog {
-  background-color: var(--codebg)
+  background-color: var(--codebg);
 }
 
 /* Shared link patterns */
