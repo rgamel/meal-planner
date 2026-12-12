@@ -1,3 +1,4 @@
+import { CreatePlan } from 'features/plans/CreatePlan'
 import { UpsertRecipe } from 'features/recipes/UpsertRecipe'
 import React from 'react'
 import { DialogProvider } from 'react-dialog-async'
@@ -27,6 +28,7 @@ root.render(
               <Route path="groceries" element={<Groceries />} />
               <Route path="plans" element={<Plans />} />
               <Route path="plans/:id" element={<Plan />} />
+              <Route path="plans/new" element={<CreatePlan />} />
             </Route>
           </Routes>
         </BrowserRouter>

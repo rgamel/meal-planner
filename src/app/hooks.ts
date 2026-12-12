@@ -2,6 +2,7 @@ import { collection, deleteDoc, doc, DocumentData, getDocs, QuerySnapshot, setDo
 import { omit, partition, set, values } from 'lodash/fp'
 import { nanoid } from 'nanoid'
 import { Dispatch, SetStateAction, useContext } from 'react'
+import { Plan } from 'types'
 
 import { db } from './firebase'
 import { RecipesContext } from './recipeContext'
@@ -164,8 +165,8 @@ export function usePlans() {
     return { name: '', recipes: [], shoppedItems: [], groceries: [] }
   }
 
-  function addNewPlan(planName: string) {
-    addFn({ ...initPlan(), name: planName })
+  function addNewPlan(name: string): Plan {
+    return addFn({ ...initPlan(), name })
   }
 
   return {

@@ -1,16 +1,15 @@
 import { usePlans } from 'app/hooks'
 import { AddFab } from 'features/groceries/AddFab'
 import { isEmpty, sortBy } from 'lodash/fp'
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Plan } from 'types'
 
 import { PageTitle } from '../../components/PageTitle'
-import { CreatePlanDialog } from './CreatePlanDialog'
 import { PlanListItem } from './PlanListItem'
 
 export default function Plans() {
-  const [isPlanDialogOpen, setIsPlanDialogOpen] = useState(false)
   const { pinnedPlans, unpinnedPlans, togglePinned } = usePlans()
+  const nav = useNavigate()
 
   return (
     <div className="pb-24">
@@ -31,10 +30,9 @@ export default function Plans() {
 
         <AddFab
           onClick={() => {
-            setIsPlanDialogOpen(true)
+            nav('new')
           }}
         />
-        {isPlanDialogOpen ? <CreatePlanDialog setIsPlanDialogOpen={setIsPlanDialogOpen} /> : null}
       </section>
     </div>
   )
