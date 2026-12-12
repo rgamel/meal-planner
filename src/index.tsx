@@ -1,7 +1,7 @@
 import { CreatePlan } from 'features/plans/CreatePlan'
 import { UpsertRecipe } from 'features/recipes/UpsertRecipe'
 import React from 'react'
-import { DialogProvider } from 'react-dialog-async'
+import { DialogOutlet, DialogProvider } from 'react-dialog-async'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
@@ -32,6 +32,7 @@ root.render(
             </Route>
           </Routes>
         </BrowserRouter>
+        <DialogOutlet />
       </DialogProvider>
     </RecipesContextProvider>
   </React.StrictMode>,
