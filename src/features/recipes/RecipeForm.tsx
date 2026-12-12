@@ -1,30 +1,31 @@
-import { TextField } from '@mui/material'
+import { Fieldset } from '@headlessui/react'
 import { Button, DeleteButton } from 'components/Button'
+import { ConfirmDialogAsync } from 'components/ConfirmDialog'
+import { Input } from 'components/Input'
 import { GroceryItems } from 'features/groceries/GroceryItems'
 import Fraction from 'fraction.js'
-import { isNil, noop } from 'lodash'
-import { useConfirm } from 'material-ui-confirm'
-import { ChangeEvent, Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react'
+import { isNil } from 'lodash'
+import { ChangeEvent, useEffect, useMemo, useState } from 'react'
+import { useDialog } from 'react-dialog-async'
 import { EntityOptionType, GroceryItem, Recipe } from 'types'
 
-import { useCategories, useRecipes } from '../../app/hooks'
+import { useRecipes, useCategories } from '../../app/hooks'
 import Autocomplete from '../../components/Autocomplete'
 import IngredientInput from './IngredientInput'
 
 type RecipeFormProps = {
-  setRecipeDialogOpen: Dispatch<SetStateAction<boolean>>
-  setRecipeToEdit: Dispatch<SetStateAction<null | Recipe>>
   recipeToEdit: Recipe | null
+  handleClose(): void
 }
 
 // TODO: use React-Final-Form for form management and validation plz k thnkx
-export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDialogOpen }: RecipeFormProps) {
+export default function RecipeForm({ recipeToEdit, handleClose }: RecipeFormProps) {
   const { addRecipe, updateRecipe, deleteRecipe } = useRecipes()
-  const { categories, addCategory, deleteCategory } = useCategories()
+  const { categories, addCategory } = useCategories()
   const [groceries, setGroceries] = useState<GroceryItem[]>([])
   const [category, setCategory] = useState<EntityOptionType | null>(null)
   const [recipeName, setRecipeName] = useState('')
-  const confirm = useConfirm()
+  const dialog = useDialog(ConfirmDialogAsync)
 
   useEffect(() => {
     // TODO: get rid of this useEffect, use the props as default values for state instead
@@ -34,7 +35,7 @@ export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDia
     setGroceries(recipeToEdit.groceries)
   }, [recipeToEdit, categories])
 
-  const commitGroceryItem = (quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) => {
+  function commitGroceryItem(quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) {
     const match = groceries.find((g) => g.itemId === itemId)
     if (match?.uomId === uomId && match.isAldi === isAldi) {
       groceries.splice(groceries.indexOf(match), 1)
@@ -44,11 +45,11 @@ export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDia
     setGroceries([...groceries, { quantity: quantity.toFraction(true), uomId, itemId, isAldi }])
   }
 
-  const deleteGroceryItem = (item: GroceryItem) => {
+  function deleteGroceryItem(item: GroceryItem) {
     setGroceries((prev) => prev.filter((g: GroceryItem) => g !== item))
   }
 
-  const handleSetRecipeName = (e: ChangeEvent<HTMLInputElement>) => {
+  function handleSetRecipeName(e: ChangeEvent<HTMLInputElement>) {
     const input = e.target.value
     setRecipeName(input)
   }
@@ -58,12 +59,7 @@ export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDia
     [recipeName, groceries.length],
   )
 
-  const handleClose = () => {
-    setRecipeToEdit(null)
-    setRecipeDialogOpen(false)
-  }
-
-  const handleSave = () => {
+  function handleSave() {
     const recipe = {
       name: recipeName.trim().toLowerCase(),
       groceries,
@@ -77,50 +73,45 @@ export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDia
     handleClose()
   }
 
-  const handleDelete = (id: string) => {
-    confirm({
-      title: `Delete ${recipeName}?`,
-      description: 'This cannot be undone',
-      confirmationButtonProps: { color: 'error', variant: 'contained' },
+  async function handleDelete(id: string) {
+    const result = await dialog.open({
+      message: `Delete "${recipeName}"? This cannot be undone.`,
     })
-      .then(() => {
-        deleteRecipe(id)
-        handleClose()
-      })
-      .catch(noop)
+    if (result?.confirmed) {
+      deleteRecipe(id)
+      handleClose()
+    }
   }
 
   return (
-    <div className="space-y-4">
-      <div className="pt-2">
-        <TextField
+    <Fieldset className="">
+      <div className="">
+        <Input
           label="Recipe name"
-          variant="outlined"
-          fullWidth
-          value={recipeName}
+          name="recipeName"
+          fullwidth
           onChange={handleSetRecipeName}
+          value={recipeName}
           required
-          sx={{ mb: 2 }}
         />
+
         <Autocomplete
           suggestions={Object.values(categories)}
           label="Category"
           selected={category}
           setSelected={setCategory}
           addItem={addCategory}
-          deleteItem={deleteCategory}
+          //  deleteItem={deleteCategory}
         />
       </div>
 
       <div className="pt-2">
-        <p className="mb-2 text-base font-normal text-black opacity-60">
-          Please add ingredients for your recipe below:
-        </p>
+        <p className="mb-2">Please add ingredients for your recipe below:</p>
         <IngredientInput commitGroceryItem={commitGroceryItem} />
       </div>
 
       <div className="pt-2">
-        <p className="m-0 text-base font-normal text-black opacity-60">Ingredients:</p>
+        <p className="m-0">Ingredients:</p>
         <GroceryItems items={groceries} deleteGroceryItem={deleteGroceryItem} setItems={setGroceries} />
 
         <div id="dialog-actions">
@@ -140,6 +131,6 @@ export default function RecipeForm({ recipeToEdit, setRecipeToEdit, setRecipeDia
           )}
         </div>
       </div>
-    </div>
+    </Fieldset>
   )
 }

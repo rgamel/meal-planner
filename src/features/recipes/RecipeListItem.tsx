@@ -1,7 +1,5 @@
 import { useSelectedRecipes } from 'app/hooks'
-import { IconButton } from 'components/Button'
-import { Edit } from 'components/icons/Edit'
-import { useCallback, useMemo } from 'react'
+import { Button } from 'components/Button'
 import { Recipe } from 'types'
 
 import { titleCase } from '../../helpers'
@@ -12,30 +10,27 @@ type RecipeListItemProps = {
 }
 
 export default function RecipeListItem({ recipe, editRecipe }: RecipeListItemProps) {
-  const { selectedRecipes, handleSelectRecipe } = useSelectedRecipes()
-  const handleChange = useCallback(() => {
-    handleSelectRecipe(recipe.id)
-  }, [recipe.id, handleSelectRecipe])
-
-  const checked = useMemo(() => selectedRecipes.map((sr) => sr.id).includes(recipe.id), [selectedRecipes, recipe])
-
-  const onClickEdit = useCallback(() => {
-    editRecipe(recipe)
-  }, [editRecipe, recipe])
-
   const label = titleCase(recipe.name)
+  const { selectedRecipes, handleSelectRecipe } = useSelectedRecipes()
+  const checked = selectedRecipes.map((sr) => sr.id).includes(recipe.id)
+
+  function handleChange() {
+    handleSelectRecipe(recipe.id)
+  }
+
+  function onClickEdit() {
+    editRecipe(recipe)
+  }
 
   return (
-    <li className="flex flex-row justify-between">
-      <div className="flex items-center">
-        <input type="checkbox" className="mr-3 h-5 w-5" checked={checked} onChange={handleChange} />
-        <div className="text-md">{label}</div>
+    <li className="flex cursor-pointer flex-row items-baseline justify-between">
+      <div className="" onClick={handleChange}>
+        <input type="checkbox" className="checkbox-inline" checked={checked} onChange={handleChange} />
+        <span className="ml-2">{label}</span>
       </div>
-      <IconButton className="absolute right-0 pr-0" onClick={onClickEdit}>
-        <div className="mr-0 opacity-50">
-          <Edit />
-        </div>
-      </IconButton>
+      <Button onClick={onClickEdit}>
+        <span className="material-icons">edit</span>
+      </Button>
     </li>
   )
 }

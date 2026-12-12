@@ -1,109 +1,104 @@
-import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete'
-import Icon from '@mui/material/Icon'
-import IconButton from '@mui/material/IconButton'
-import ListItem from '@mui/material/ListItem'
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction'
-import ListItemText from '@mui/material/ListItemText'
-import TextField from '@mui/material/TextField'
-import { Dispatch, SetStateAction, useCallback, useState } from 'react'
+import { Combobox, ComboboxInput, ComboboxOptions, Description, Field } from '@headlessui/react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import { Entity, EntityOptionType } from 'types'
 
-type ComboBoxProps = {
+import { CheckmarkIcon } from './icons/Checkmark'
+import { UpDownIcon } from './icons/UpDown'
+import { XMarkIcon } from './icons/XMark'
+
+type HeadlessComboboxProps = {
   suggestions: Entity[]
   label: string
   selected: EntityOptionType | null
   setSelected: Dispatch<SetStateAction<EntityOptionType | null>>
   addItem: (item: EntityOptionType) => Entity
-  deleteItem: (id: string) => void
+  description?: string
 }
 
-const filter = createFilterOptions<EntityOptionType>()
+export default function ComboBox({
+  label,
+  suggestions,
+  selected,
+  setSelected,
+  description,
+}: Readonly<HeadlessComboboxProps>) {
+  const [query, setQuery] = useState('')
 
-export default function ComboBox({ suggestions, label, selected, setSelected, addItem, deleteItem }: ComboBoxProps) {
-  const [value, setValue] = useState('')
+  function clearQuery() {
+    setQuery('')
+  }
 
-  const handleDelete = useCallback(
-    (option: EntityOptionType) => {
-      if (!option.id) return
-      deleteItem(option.id)
-    },
-    [deleteItem],
-  )
+  function clearSelected() {
+    setSelected(null)
+  }
 
-  const getOptionLabel = useCallback((option: EntityOptionType) => {
-    if (typeof option === 'string') {
-      return option
-    }
-    if (option.inputValue) {
-      return option.inputValue
-    }
-    return option.name
-  }, [])
+  function clearInput() {
+    clearSelected()
+    clearQuery()
+  }
 
-  const onChange = useCallback(
-    (_, newValue) => {
-      if (typeof newValue === 'string') {
-        setSelected({
-          name: newValue,
-        })
-      } else if (newValue?.inputValue) {
-        setSelected(addItem({ name: newValue.inputValue.trim().toLowerCase() }))
-      } else {
-        setSelected(newValue)
-      }
-    },
-    [setSelected, addItem],
-  )
+  function getDisplayValue() {
+    return selected?.name ?? ''
+  }
 
-  const filterOptions = useCallback((options, params) => {
-    const filtered = filter(options, params)
-    const { inputValue } = params
-    const isExisting = options.some((option: EntityOptionType) => inputValue === option.name)
-    if (inputValue !== '' && !isExisting) {
-      filtered.push({
-        inputValue,
-        name: `Add "${inputValue}"`,
-      })
-    }
-    return filtered
-  }, [])
+  function handleQueryChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setQuery(event.target.value)
+  }
 
-  // eslint-disable-next-line react/jsx-props-no-spreading
-  const renderInput = useCallback((params) => <TextField {...params} label={label} />, [label])
-
-  const renderOption = useCallback(
-    (props, option) => (
-      // eslint-disable-next-line react/jsx-props-no-spreading
-      <ListItem {...props} key={`${option.name}__${option.id}`}>
-        <ListItemText>{option.name}</ListItemText>
-        <ListItemSecondaryAction>
-          <IconButton onClick={() => handleDelete(option)}>
-            <Icon>highlight_off</Icon>
-          </IconButton>
-        </ListItemSecondaryAction>
-      </ListItem>
-    ),
-    [handleDelete],
-  )
+  const filteredSuggestions =
+    query === ''
+      ? suggestions
+      : suggestions.filter((suggestion) => suggestion.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
-    <Autocomplete
-      isOptionEqualToValue={(a, b) => (a?.name || '') === (b?.name || '')}
-      id="combo-box-demo"
-      options={suggestions as EntityOptionType[]}
-      getOptionLabel={getOptionLabel}
-      value={selected}
-      onChange={onChange}
-      filterOptions={filterOptions}
-      inputValue={value}
-      onInputChange={(_, newValue) => {
-        setValue(newValue)
-      }}
-      selectOnFocus
-      clearOnBlur
-      handleHomeEndKeys
-      renderInput={renderInput}
-      renderOption={renderOption}
-    />
+    <Field>
+      <label>{label}</label>
+      {description && <Description className="hidden">{description}</Description>}
+
+      <Combobox value={selected} onChange={setSelected}>
+        <div className="">
+          <div className="">
+            <ComboboxInput
+              className=""
+              aria-label="selection"
+              displayValue={getDisplayValue}
+              onChange={handleQueryChange}
+            />
+            <button type="button" className="" onClick={clearInput}>
+              <XMarkIcon />
+            </button>
+            <Combobox.Button className="">
+              <UpDownIcon />
+            </Combobox.Button>
+          </div>
+
+          <div className="">
+            <ComboboxOptions
+              // anchor={{ to: '', gap: '4px' }}
+              className=""
+            >
+              {filteredSuggestions.length === 0 && query.length > 0 ? (
+                <div className="">None found</div>
+              ) : (
+                filteredSuggestions.map((suggestion) => (
+                  <Combobox.Option key={suggestion.id} value={suggestion} className={({ active }) => ``}>
+                    {({ selected, active }) => (
+                      <div className="">
+                        <span className="">{suggestion.name}</span>
+                        {selected ? (
+                          <span className="">
+                            <CheckmarkIcon />
+                          </span>
+                        ) : null}
+                      </div>
+                    )}
+                  </Combobox.Option>
+                ))
+              )}
+            </ComboboxOptions>
+          </div>
+        </div>
+      </Combobox>
+    </Field>
   )
 }

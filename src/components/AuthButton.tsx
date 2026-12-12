@@ -1,64 +1,51 @@
-import { Avatar } from '@mui/material'
-import Icon from '@mui/material/Icon'
-import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { useUserStore } from 'app/useUserStore'
-import { MouseEvent, useState } from 'react'
+import { useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { Button } from './Button'
 
 export function AuthButton() {
   const [user, signInUser, signOutUser] = useUserStore((state) => [state.user, state.signInUser, state.signOutUser])
-  const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null)
+  const displayName = user?.displayName ?? ''
+  const photoUrl = user?.photoURL ?? ''
+  const label = `Sign ${!user ? 'in with Google' : 'out'}`
+  const nav = useNavigate()
+  const btnRef = useRef(null)
 
-  const handleClick = () => {
-    if (!user) {
-      void signInUser()
-      return
+  async function handleClick() {
+    if (user) {
+      await signOutUser()
+      nav('/')
+    } else {
+      await signInUser()
+      nav('/plans')
     }
-    void signOutUser()
-  }
-
-  const handleOpenUserMenu = (event: MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget)
-  }
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null)
   }
 
   return (
-    <div>
-      <IconButton onClick={handleOpenUserMenu}>
-        {!user ? (
-          <Icon>account_circle</Icon>
-        ) : (
-          <Avatar alt={user.displayName ?? ''} src={user.photoURL ?? ''}>
-            {' '}
-          </Avatar>
-        )}
-      </IconButton>
-      <Menu
-        id="menu-userauth"
-        anchorEl={anchorElUser}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        keepMounted
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        open={Boolean(anchorElUser)}
-        onClose={handleCloseUserMenu}
-        sx={{ mt: '45px' }}
-      >
-        <MenuItem onClick={handleCloseUserMenu}>
-          <Button onClick={handleClick}>{`Sign ${!user ? 'in with Google' : 'out'}`}</Button>
-        </MenuItem>
-      </Menu>
-    </div>
+    <Popover className="relative">
+      {({ close }) => (
+        <>
+          <PopoverButton>
+            {!user ? (
+              <span className="material-icons -ml-1">login</span>
+            ) : (
+              <img className="max-h-8 rounded-full" src={photoUrl} alt={displayName} />
+            )}
+          </PopoverButton>
+          <PopoverPanel anchor="bottom end" className="dialog flex flex-col">
+            <Button
+              onClick={async () => {
+                await handleClick()
+                close(btnRef)
+              }}
+            >
+              {label}
+            </Button>
+          </PopoverPanel>
+        </>
+      )}
+    </Popover>
   )
 }

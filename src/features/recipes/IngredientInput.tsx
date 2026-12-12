@@ -1,5 +1,5 @@
-import { TextField } from '@mui/material'
 import { Button } from 'components/Button'
+import { Input } from 'components/Input'
 import Fraction from 'fraction.js'
 import { ChangeEvent, useCallback, useMemo, useState } from 'react'
 import { EntityOptionType } from 'types'
@@ -12,8 +12,8 @@ interface IngredientInputProps {
 }
 
 function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
-  const { ingredients, addIngredient, deleteIngredient } = useIngredients()
-  const { uoms, addUom, deleteUom } = useUoms()
+  const { ingredients, addIngredient } = useIngredients()
+  const { uoms, addUom } = useUoms()
   const [quantity, setQuantity] = useState('')
   const [selectedIngredient, setSelectedIngredient] = useState<EntityOptionType | null>(null)
   const [selectedUom, setSelectedUom] = useState<EntityOptionType | null>(null)
@@ -46,19 +46,18 @@ function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
 
   return (
     <div className="space-y-4">
-      <TextField
-        error={quantity.length > 0 && !validQuantity}
+      <Input
+        invalid={quantity.length > 0 && !validQuantity}
         value={quantity}
         onChange={handleChangeQuantity}
-        fullWidth
+        fullwidth
         label="Quantity"
+        name="quantity"
         required
-        sx={{ mb: 2 }}
       />
       <Autocomplete
         suggestions={uomsMemo}
         addItem={addUom}
-        deleteItem={deleteUom}
         selected={selectedUom}
         setSelected={setSelectedUom}
         label="UOM"
@@ -66,7 +65,7 @@ function IngredientInput({ commitGroceryItem }: IngredientInputProps) {
       <Autocomplete
         suggestions={ingredientsMemo}
         addItem={addIngredient}
-        deleteItem={deleteIngredient}
+        // deleteItem={deleteIngredient}
         selected={selectedIngredient}
         setSelected={setSelectedIngredient}
         label="Ingredient"

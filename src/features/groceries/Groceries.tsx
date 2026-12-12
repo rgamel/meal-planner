@@ -1,7 +1,7 @@
 import { Button } from 'components/Button'
-import { Card } from 'components/Card'
 import { PageTitle } from 'components/PageTitle'
 import Fraction from 'fraction.js'
+import { isEmpty, partition } from 'lodash/fp'
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -19,11 +19,14 @@ function Groceries() {
   const { recipes } = useRecipes()
   const { clearAllShopped } = useShoppedItems()
 
-  const handleCloseDialog = () => {
+  function handleCloseDialog() {
     setIsGroceryDialogOpen(false)
   }
+  function handleOpenDialog() {
+    return setIsGroceryDialogOpen(true)
+  }
 
-  const handleSave = (quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) => {
+  function handleSave(quantity: Fraction, uomId: string, itemId: string, isAldi: boolean) {
     const selectedPlanWithNewItem = addNewGroceryItemToPlan(
       { quantity: quantity.toString(), uomId, itemId, isAldi },
       plans[selectedPlanId],
@@ -32,6 +35,8 @@ function Groceries() {
     handleCloseDialog()
   }
 
+  const groceries = getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)
+  const [aldi, schnucks] = partition('isAldi', groceries)
   return selectedPlanId ? (
     <div>
       <div className="flex justify-center">
@@ -39,12 +44,13 @@ function Groceries() {
           <RouterLink to={`/plans/${selectedPlanId}`}>{plans[selectedPlanId].name}</RouterLink>
         </PageTitle>
       </div>
-      <Card>
-        <div>
-          <GroceryList groceries={getAllGroceries(selectedRecipes, recipes, plans, selectedPlanId)} />
-        </div>
-      </Card>
-      <div className="my-2 flex flex-row justify-center">
+
+      <section className="stack">
+        {!isEmpty(aldi) && <GroceryList groceries={aldi} isAldi />}
+        {!isEmpty(schnucks) && <GroceryList groceries={schnucks} />}
+      </section>
+
+      <div className="actions">
         <Button onClick={clearAllShopped}>Clear All</Button>
       </div>
       <AddGroceryItemModal
@@ -52,7 +58,7 @@ function Groceries() {
         handleCloseDialog={handleCloseDialog}
         handleSave={handleSave}
       />
-      <AddFab onClick={() => setIsGroceryDialogOpen(true)} />
+      <AddFab onClick={handleOpenDialog} />
     </div>
   ) : (
     <div className="my-6 flex justify-center">

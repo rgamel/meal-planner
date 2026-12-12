@@ -1,6 +1,6 @@
 import { useCategories } from 'app/hooks'
-import { Accordion } from 'components/Accordion'
 import { titleCase } from 'helpers'
+import { useNavigate } from 'react-router-dom'
 import { Recipe } from 'types'
 
 import RecipeListItem from './RecipeListItem'
@@ -8,23 +8,26 @@ import RecipeListItem from './RecipeListItem'
 type RecipeSectionProps = {
   recipes: Recipe[]
   categoryId: string
-  editRecipe: (recipe: Recipe) => void
 }
-export function RecipeCategorySection({ recipes, editRecipe, categoryId }: RecipeSectionProps) {
+
+export function RecipeCategorySection({ recipes, categoryId }: RecipeSectionProps) {
   const { categories } = useCategories()
   const label = titleCase(categories[categoryId]?.name)
+  const nav = useNavigate()
+
   return (
-    <div className="px-6">
-      <Accordion
-        heading={<h2 className="flex py-4 text-xl font-semibold text-gray-900">{label}</h2>}
-        content={
-          <ul>
-            {recipes.map((r) => (
-              <RecipeListItem key={r.id} recipe={r} editRecipe={editRecipe} />
-            ))}
-          </ul>
-        }
-      />
-    </div>
+    <section className="stack">
+      <details open className="post-group">
+        <summary className="my-4 cursor-pointer">
+          <div className="post-title inline">{label}</div>
+        </summary>
+
+        <ul className="list-plain member-directory member-directory-grid">
+          {recipes.map((r) => (
+            <RecipeListItem key={r.id} recipe={r} editRecipe={() => nav(`${r.id}`)} />
+          ))}
+        </ul>
+      </details>
+    </section>
   )
 }

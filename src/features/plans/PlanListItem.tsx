@@ -21,21 +21,17 @@ export function PlanListItem({ id, name, togglePinned, isPinned }: PlanListItemP
   const icon = isPinned ? 'keep_off' : 'keep'
 
   return (
-    <div className="flex justify-between px-6 py-4">
-      <RouterLink to={`${id}`}>
-        <li key={id}>
-          <div className="w-full">
-            <h3 className="text-xl leading-6 font-semibold text-gray-900">{label}</h3>
-            <p className="mt-1 text-sm leading-5 text-gray-500">{recipeNames}</p>
-          </div>
-        </li>
-      </RouterLink>
-
-      <button type="button" onClick={handleTogglePinned}>
-        <div className="-mt-6 active:bg-gray-100">
-          <span className="material-symbols-outlined opacity-50">{icon}</span>
-        </div>
-      </button>
+    <div className="post-row">
+      <div className="post-title flex flex-row justify-between">
+        <RouterLink to={`/plans/${id}`} className="">
+          {label}
+        </RouterLink>
+        <button type="button" onClick={handleTogglePinned} className="text-xs">
+          {/* <span className="material-symbols-outlined">{icon}</span> */}
+          {icon}
+        </button>
+      </div>
+      <div className="post-summary">{recipeNames}</div>
     </div>
   )
 }
